@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cool Pozivnice · Galerija stilova</title>
+<meta name="description" content="Digitalne pozivnice za venčanja, krštenja, rođendane i devojačke večeri. Izaberite stil.">
+<meta property="og:title" content="Cool Pozivnice · Galerija stilova">
+<meta property="og:description" content="Pozivnice koje se otvaraju uz video. Izaberite stil i pišite nam.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ======= PODEŠAVANJA: menjaš samo ova 4 reda ======= */
+:root{--brand:#6b1f2e}
+</style>
+<script>
+const PODESAVANJA={
+  github:'psihotrot-tech/galerija',     // GitHub korisnik/repo ove galerije
+  instagram:'cool_pozivnice',           // bez @
+  whatsapp:'',                          // npr. 381601234567 (bez + i razmaka); prazno = samo Instagram
+  naziv:'Cool Pozivnice'
+};
+</script>
+<style>
+:root{color-scheme:light;--bg:#f7f2ee;--ink:#2b1a1e;--soft:#7a666b;--line:#e8dcd6;--card:#fff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.55 Jost,system-ui,sans-serif}
+a{color:inherit}
+header{text-align:center;padding:56px 20px 22px;max-width:760px;margin:0 auto}
+.brand{font:500 13px Jost,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--brand)}
+h1{font:500 clamp(38px,9vw,60px)/1.02 "Cormorant Garamond",serif;margin:12px 0 12px;text-wrap:balance}
+header p{color:var(--soft);margin:0 auto;max-width:44ch}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:16px 20px 6px;max-width:1180px;margin:0 auto;scrollbar-width:none;justify-content:safe center}
+.chips button{flex:none;min-height:42px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:#fff;font:400 14px Jost,sans-serif;color:var(--ink);cursor:pointer}
+.chips button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+main{max-width:1180px;margin:0 auto;padding:18px 16px 80px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:22px}
+.st{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:grid;box-shadow:0 10px 30px -18px rgb(60 20 30/.35)}
+.ph{position:relative;aspect-ratio:9/16;background:#e9dfda;overflow:hidden}
+.ph img,.ph video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph video{opacity:0;transition:opacity .4s}
+.ph video.on{opacity:1}
+.tag{position:absolute;left:12px;top:12px;background:rgb(255 255 255/.88);backdrop-filter:blur(6px);border-radius:999px;padding:5px 12px;font:500 12px Jost,sans-serif}
+.info{padding:16px 16px 18px;display:grid;gap:10px}
+.info h2{font:600 26px/1.1 "Cormorant Garamond",serif;margin:0}
+.dots{display:flex;gap:6px}.dots i{width:16px;height:16px;border-radius:50%;border:1px solid rgb(0 0 0/.12)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:999px;background:var(--brand);color:#fff;text-decoration:none;font:500 14px Jost,sans-serif;letter-spacing:.04em}
+.btn.ghost{background:none;color:var(--brand);border:1px solid var(--brand)}
+.empty{grid-column:1/-1;text-align:center;color:var(--soft);padding:60px 20px}
+footer{text-align:center;color:var(--soft);font-size:14px;padding:0 20px 50px}
+footer a{color:var(--brand);font-weight:500}
+@media(prefers-reduced-motion:reduce){.ph video{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand" id="brand"></div>
+  <h1>Izaberite stil Vaše pozivnice</h1>
+  <p>Svaka pozivnica se otvara uz animaciju, ima muziku, mapu, odbrojavanje i potvrde dolaska koje stižu u tabelu.</p>
+</header>
+<nav class="chips" id="chips"></nav>
+<main id="list"><p class="empty">Učitavam stilove…</p></main>
+<footer id="foot"></footer>
+
+<script>
+{
+const C=PODESAVANJA,$=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TIP={vencanje:'Venčanje',krstenje:'Krštenje',deca:'Dečji rođendan',odrasli:'Rođendan / jubilej',devojacko:'Devojačko veče',osamnaesti:'18. rođendan'};
+$('brand').textContent=C.naziv;
+$('foot').innerHTML=`${esc(C.naziv)} · <a href="https://www.instagram.com/${esc(C.instagram)}/" target="_blank" rel="noopener">@${esc(C.instagram)}</a>`;
+const contact=name=>{const msg=`Zdravo! Želim digitalnu pozivnicu u stilu „${name}“.`;
+  return C.whatsapp?`https://wa.me/${C.whatsapp.replace(/\D/g,'')}?text=${encodeURIComponent(msg)}`:`https://ig.me/m/${encodeURIComponent(C.instagram)}`};
+
+async function names(){
+  try{const r=await fetch('stilovi.json',{cache:'no-store'});if(r.ok){const j=await r.json();if(Array.isArray(j)&&j.length)return j}}catch(e){}
+  const r=await fetch(`https://api.github.com/repos/${C.github}/contents/stilovi`);if(!r.ok)return[];
+  return (await r.json()).filter(x=>x.type==='dir').map(x=>x.name)}
+async function load(){
+  let list=[];
+  try{const n=await names();list=(await Promise.all(n.map(async f=>{try{const r=await fetch(`stilovi/${encodeURIComponent(f)}/stil.json`,{cache:'no-store'});if(!r.ok)return null;const j=await r.json();j._dir=`stilovi/${f}/`;return j}catch(e){return null}}))).filter(Boolean)}catch(e){}
+  list.sort((a,b)=>String(b.created||'').localeCompare(String(a.created||'')));
+  const tips=[...new Set(list.map(s=>s.etype))].filter(t=>TIP[t]);
+  $('chips').innerHTML=['sve',...tips].map((t,i)=>`<button type="button" data-t="${t}" class="${i?'':'on'}">${t==='sve'?'Svi stilovi':esc(TIP[t])}</button>`).join('');
+  $('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;[...$('chips').children].forEach(x=>x.classList.toggle('on',x===b));render(b.dataset.t)};
+  function render(t){const L=list.filter(s=>t==='sve'||s.etype===t);
+    $('list').innerHTML=L.length?L.map(s=>{const f=s.files||{},img=f.koverta?s._dir+f.koverta:'',vid=f.uvod?s._dir+f.uvod:'';
+      return `<article class="st"><div class="ph">${img?`<img src="${esc(img)}" alt="" loading="lazy">`:''}${vid?`<video muted loop playsinline preload="none" data-src="${esc(vid)}"></video>`:''}<span class="tag">${esc(TIP[s.etype]||'')}</span></div>
+      <div class="info"><h2>${esc(s.name)}</h2><div class="dots">${[s.cWine,s.cGold,s.cPaper].filter(Boolean).map(c=>`<i style="background:${esc(c)}"></i>`).join('')}</div>
+      ${s.primer?`<a class="btn ghost" href="${esc(s.primer)}" target="_blank" rel="noopener">Pogledaj primer</a>`:''}
+      <a class="btn" href="${esc(contact(s.name))}" target="_blank" rel="noopener">Želim ovaj stil</a></div></article>`}).join(''):'<p class="empty">Uskoro novi stilovi.</p>';
+    watch()}
+  render('sve')}
+let io=null;
+function watch(){if(io)io.disconnect();if(!('IntersectionObserver' in window))return;
+  io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;
+    if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;v.play().then(()=>v.classList.add('on')).catch(()=>{})}else{v.pause()}}),{threshold:.55});
+  document.querySelectorAll('.ph video').forEach(v=>io.observe(v))}
+load();
+}
+</script>
+</body>
+</html>

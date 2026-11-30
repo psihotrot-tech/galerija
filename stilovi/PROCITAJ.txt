@@ -1,0 +1,1 @@
+Ovde ide po jedan folder za svaki stil (npr. secesija-subotica), sa fajlovima iz ZIP-a koji pravi dugme "Izvezi u galeriju" u Studiju.
