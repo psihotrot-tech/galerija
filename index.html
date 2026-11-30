@@ -86,7 +86,7 @@ async function load(){
     $('list').innerHTML=L.length?L.map(s=>{const f=s.files||{},img=f.koverta?s._dir+f.koverta:'',vid=f.uvod?s._dir+f.uvod:'';
       return `<article class="st"><div class="ph">${img?`<img src="${esc(img)}" alt="" loading="lazy">`:''}${vid?`<video muted loop playsinline preload="none" data-src="${esc(vid)}"></video>`:''}<span class="tag">${esc(TIP[s.etype]||'')}</span></div>
       <div class="info"><h2>${esc(s.name)}</h2><div class="dots">${[s.cWine,s.cGold,s.cPaper].filter(Boolean).map(c=>`<i style="background:${esc(c)}"></i>`).join('')}</div>
-      ${s.primer?`<a class="btn ghost" href="${esc(s.primer)}" target="_blank" rel="noopener">Pogledaj primer</a>`:''}
+      ${s.primer?`<a class="btn ghost" href="${esc(/^https?:/.test(s.primer)?s.primer:s._dir+s.primer)}" target="_blank" rel="noopener">Pogledaj primer</a>`:''}
       <a class="btn" href="${esc(contact(s.name))}" target="_blank" rel="noopener">Želim ovaj stil</a></div></article>`}).join(''):'<p class="empty">Uskoro novi stilovi.</p>';
     watch()}
   render('sve')}
