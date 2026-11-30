@@ -1,0 +1,25 @@
+{
+ "v": 2,
+ "name": "Rodjendan-raketa",
+ "slug": "rodjendan-raketa",
+ "etype": "deca",
+ "style": "outer space adventure, cute rockets, planets, stars and little astronaut helmets",
+ "cWine": "#2b2d6e",
+ "cGold": "#ffb703",
+ "cPaper": "#f4f1ff",
+ "seal": {
+  "x": 50.5,
+  "y": 48.1
+ },
+ "primer": "primer/",
+ "created": "2026-11-30T19:02:14.068Z",
+ "files": {
+  "koverta": "uvod.webp",
+  "venac": "venac.webp",
+  "loza": "loza.webp",
+  "papir": "papir.webp",
+  "srce": "srce.webp",
+  "ornament": "ornament.webp",
+  "uvod": "uvod.mp4"
+ }
+}
