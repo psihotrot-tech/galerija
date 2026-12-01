@@ -1,0 +1,23 @@
+{
+ "v": 2,
+ "name": "santorini",
+ "slug": "santorini",
+ "etype": "vencanje",
+ "style": "Santorini Greek island style, white and blue, bougainvillea, olive branches and lemons",
+ "cWine": "#1f5fa8",
+ "cGold": "#d9b36c",
+ "cPaper": "#f8f6f1",
+ "seal": {
+  "x": 50,
+  "y": 50
+ },
+ "primer": "primer/",
+ "created": "2026-12-01T12:35:22.032Z",
+ "files": {
+  "koverta": "uvod.webp",
+  "loza": "loza.webp",
+  "papir": "papir.webp",
+  "srce": "srce.webp",
+  "uvod": "uvod.mp4"
+ }
+}
