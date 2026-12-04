@@ -1,0 +1,23 @@
+{
+ "v": 2,
+ "name": "subotica vencanje",
+ "slug": "subotica-vencanje",
+ "etype": "vencanje",
+ "style": "white orchids, white roses and gold leaves, all-white florals with gold accents",
+ "cWine": "#5a4632",
+ "cGold": "#c5a059",
+ "cPaper": "#fbf8f3",
+ "seal": {
+  "x": 50,
+  "y": 50
+ },
+ "primer": "primer/",
+ "created": "2026-12-04T08:11:32.119Z",
+ "files": {
+  "koverta": "uvod.webp",
+  "venac": "venac.webp",
+  "papir": "papir.webp",
+  "srce": "srce.webp",
+  "uvod": "uvod.mp4"
+ }
+}
